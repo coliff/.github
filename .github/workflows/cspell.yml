@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   spellcheck: # run the action
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     if: ${{ github.actor != 'dependabot[bot]' }}
     steps:
