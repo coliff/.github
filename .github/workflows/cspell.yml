@@ -6,16 +6,21 @@ on: # rebuild any PRs and main branch changes
 
 permissions:
   contents: read
-      
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   spellcheck: # run the action
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     if: ${{ github.actor != 'dependabot[bot]' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: streetsidesoftware/cspell-action@6f3c77c1406bc930f944ba97e9801a22e42caf58 # v9.1.0
+      - uses: streetsidesoftware/cspell-action@8b9cb07fd664a567beafb195df6be8dd0e0aa510 # v10.0.0
         with:
           inline: warning
           incremental_files_only: true
